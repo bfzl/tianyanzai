@@ -1,0 +1,23 @@
+# 天衍斋 .gitignore
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Runtime data (user data, orders, events)
+data/*.json
+data/*.log
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

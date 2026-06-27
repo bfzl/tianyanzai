@@ -1,0 +1,30 @@
+{
+  "name": "tianyanzai",
+  "version": "1.0.0",
+  "description": "天衍斋 · 在线祈福命理站 — 八字精批、六爻起卦、关帝灵签、点灯祈福",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "lunar-javascript": "^1.7.4"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bfzl/tianyanzai"
+  },
+  "keywords": [
+    "八字",
+    "命理",
+    "祈福",
+    "六爻",
+    "灵签",
+    "黄历",
+    "AI",
+    "fortune-telling",
+    "chinese-culture"
+  ]
+}

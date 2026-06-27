@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>天衍斋 · 在线祈福命理</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="description" content="心诚则灵。为家人点一盏祈福灯，求一支灵签，看一卦命理八字。一念慈悲，福报自来。" />
+<meta name="theme-color" content="#1a1410" />
+<meta property="og:title" content="天衍斋 · 在线祈福命理" />
+<meta property="og:description" content="心诚则灵。为家人点一盏祈福灯，求一支灵签，看一卦命理八字。一念慈悲，福报自来。" />
+<meta property="og:site_name" content="天衍斋" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="/share-cover.svg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="天衍斋 · 在线祈福命理" />
+<meta name="twitter:description" content="心诚则灵。为家人点一盏祈福灯，求一支灵签，看一卦命理八字。一念慈悲，福报自来。" />
+<meta name="twitter:image" content="/share-cover.svg" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="天衍斋" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- 固定背景层 -->
+  <div class="bg-grad"></div>
+  <div class="bg-texture"></div>
+  <div class="bg-topglow"></div>
+  <div class="embers" id="embers"></div>
+
+  <!-- 顶部 -->
+  <header class="topbar">
+    <div class="brand" data-page="home"><span class="brand-logo" id="brand-logo"></span><span class="brand-name">天衍斋</span></div>
+    <nav class="topnav" id="topnav">
+      <a data-page="qifu">为家人祈福</a>
+      <a data-page="huangli">今日黄历</a>
+      <a data-page="lingqian">求灵签</a>
+      <a data-page="bazi">八字精批</a>
+      <a data-page="jiemeng">周公解梦</a>
+      <a data-page="shouxiang">看手相</a>
+      <a data-page="qiming">宝宝起名</a>
+      <a data-page="liuyao">六爻占卜</a>
+      <a data-page="chanzuo">静心禅坐</a>
+    </nav>
+    <div class="topbar-right">
+      <button class="icon-btn" id="music-btn" title="禅修音乐开关" aria-label="禅修音乐开关">🎵</button>
+      <button class="pill-btn" id="install-btn" hidden>添加到桌面</button>
+      <button class="pill-btn" data-page="wode"><span class="pill-ic" data-ic="clock"></span> 找回记录</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 首页 ===== -->
+    <section id="page-home" class="page active">
+      <div class="home-hero">
+        <div class="hero-badge"><span class="dot"></span>古寺师父 · 在线问道<span class="dot"></span></div>
+        <h1 class="hero-title">天衍斋</h1>
+        <p class="hero-tagline">以古籍为据，借师父开示<br>为家人祈福 · 求灵签 · 看流年</p>
+        <div class="hero-actions">
+          <button class="btn-vermillion" data-page="qifu">为家人祈福</button>
+          <button class="btn-ghost" data-page="lingqian">求一支灵签</button>
+        </div>
+        <p class="hero-sub">每日功课 · 九门善法 · 古法推演</p>
+      </div>
+
+      <section class="pb-section">
+        <h2 class="section-title center">九大善门</h2>
+        <div class="gate-grid" id="gate-grid"></div>
+      </section>
+
+      <section class="pb-section">
+        <div class="panel">
+          <div class="panel-badge">古籍为本 · 师父开示</div>
+          <h2>为何选天衍斋</h2>
+          <div class="why-grid">
+            <div class="why-cell"><div class="wt">古籍为本</div><div class="wd">推演引《渊海子平》《滴天髓》《周易》等典籍，非凭空臆断。</div></div>
+            <div class="why-cell"><div class="wt">师父开示</div><div class="wd">稳重、慈悲、直爽三派师父，因人因事，各有风格。</div></div>
+            <div class="why-cell"><div class="wt">心诚为本</div><div class="wd">仅供文化参考，不替代医疗、法律、投资之专业建议。</div></div>
+          </div>
+          <div class="classics">
+            <span>渊海子平</span><span>三命通会</span><span>滴天髓</span>
+            <span>穷通宝鉴</span><span>子平真诠</span><span>周易</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-section">
+        <div class="warm-card">
+          <div class="wc-label">每日打卡 · 每日修行</div>
+          <h2>今日运势</h2>
+          <div class="daily-box">
+            <div class="daily-card">
+              <div class="dc-h"><span><span class="dc-ic" data-ic="lotus"></span> 每日修行</span><span id="daily-date"></span></div>
+              <div class="daily-streak" id="daily-streak">0<small> 天</small></div>
+              <div class="daily-sub" id="daily-sub">今日尚未签到</div>
+            </div>
+            <div class="daily-card daily-sign">
+              <div class="dc-h"><span><span class="dc-ic" data-ic="lots"></span> 每日一签</span><span class="ds-lv" id="daily-sign-lv"></span></div>
+              <div class="ds-poem" id="daily-sign-poem">点此求取今日运势</div>
+              <div class="ds-btn" id="daily-sign-btn">求今日一签 ›</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-section">
+        <div class="warm-card incense-card" style="text-align:center;position:relative;overflow:hidden">
+          <div class="incense-smoke" id="incense-smoke"></div>
+          <div class="censer-stage" id="censer-stage"></div>
+          <div class="wc-label">一炷传心 · 静心三礼</div>
+          <h2>在线上香</h2>
+          <p style="margin:0 auto 14px">焚一瓣心香，敬天地、念家人。香烟袅袅，愿皆上达。</p>
+          <button class="btn-vermillion" id="incense-btn" style="min-width:160px">敬上一炷清香</button>
+          <div class="incense-tip" id="incense-tip" style="font-size:13px;color:var(--ink-light);margin-top:12px;min-height:18px"></div>
+        </div>
+      </section>
+
+      <section class="pb-section">
+        <div class="share-merit-card">
+          <div class="share-merit-copy">
+            <div class="wc-label">分享传播 · 功德倍增</div>
+            <h2>把这份心安，传给挂念的人</h2>
+            <p>复制专属链接或调用系统分享。每一次善缘传播都会累积功德，也可获得免费精批次数。</p>
+          </div>
+          <div id="share-stat" class="share-stat inline"></div>
+          <button class="btn-ghost" id="share-home-btn">分享天衍斋</button>
+        </div>
+      </section>
+
+      <div class="zen-quote">「 菩提本无树，明镜亦非台。<br>本来无一物，何处惹尘埃。 」</div>
+    </section>
+
+    <!-- ===== 八字 ===== -->
+    <section id="page-bazi" class="page">
+      <div class="page-head"><h1>八字精批</h1><p class="sub">输入生辰，洞悉天命 · 先看命盘，再看流年</p></div>
+      <h2 class="section-title">请选择为你排盘的师父</h2>
+      <div id="masters" class="masters"></div>
+      <h2 class="section-title">填写生辰</h2>
+      <form id="bazi-form" class="form">
+        <div class="row">
+          <label>出生年<select name="year" id="sel-year" required></select></label>
+          <label>月<select name="month" id="sel-month" required></select></label>
+          <label>日<select name="day" id="sel-day" required></select></label>
+        </div>
+        <div class="row">
+          <label>时辰<select name="hourBranch" id="sel-hour" required></select></label>
+          <label>性别<select name="gender" id="sel-gender" required><option value="男">男</option><option value="女">女</option></select></label>
+        </div>
+        <button type="submit" id="submit-btn">请师父排盘</button>
+      </form>
+      <div id="result" class="result hidden">
+        <div class="bazi-board">
+          <h2 class="section-title">命盘</h2>
+          <div id="board-meta" class="board-meta"></div>
+          <table class="pillars">
+            <thead><tr><th>柱</th><th>年柱</th><th>月柱</th><th>日柱</th><th>时柱</th></tr></thead>
+            <tbody id="pillars-body"></tbody>
+          </table>
+          <div id="wuxing" class="wuxing"></div>
+          <div id="dayun" class="dayun"></div>
+        </div>
+        <div class="reading-box">
+          <h2 class="section-title"><span id="reading-master">师父</span>开示</h2>
+          <div id="reading" class="reading"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 黄历 ===== -->
+    <section id="page-huangli" class="page">
+      <div class="page-head"><h1>老黄历</h1><p class="sub">每日宜忌 · 趋吉避凶</p></div>
+      <div class="hl-datebar">
+        <button id="hl-prev" class="hl-nav">‹ 前一天</button>
+        <input type="date" id="hl-date" class="hl-date" />
+        <button id="hl-next" class="hl-nav">后一天 ›</button>
+        <button id="hl-today" class="hl-nav hl-today">今天</button>
+      </div>
+      <div id="huangli" class="huangli"></div>
+    </section>
+
+    <!-- ===== 灵签 ===== -->
+    <section id="page-lingqian" class="page">
+      <div class="page-head"><h1>关帝灵签</h1><p class="sub">心诚则灵 · 一签一事，传统签谱参考解读</p></div>
+      <form id="lq-form" class="form">
+        <label class="field-label">所求之事（可留空）
+          <input type="text" id="lq-question" maxlength="200" class="text-in" placeholder="例如：今年事业能否有起色 / 这段姻缘是否可成" />
+        </label>
+        <div class="lq-tube-wrap"><div id="lq-tube" class="lq-tube" data-ic="lots"></div></div>
+        <button type="submit" id="lq-btn">诚心摇签</button>
+      </form>
+      <div id="lq-result" class="lq-result hidden">
+        <div id="lq-card" class="lq-card"></div>
+        <button id="lq-explain-btn" class="lq-explain-btn">请师父详解此签 ›</button>
+        <div id="lq-explain-panel" class="hidden">
+          <h2 class="section-title">请选择解签师父</h2>
+          <div id="masters-lq" class="masters"></div>
+          <div id="lq-reading" class="reading" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 解梦 ===== -->
+    <section id="page-jiemeng" class="page">
+      <div class="page-head"><h1>周公解梦</h1><p class="sub">夜有所梦 · 师父为你解</p></div>
+      <h2 class="section-title">请选择为你解梦的师父</h2>
+      <div id="masters-jm" class="masters"></div>
+      <h2 class="section-title">描述你的梦境</h2>
+      <form id="jm-form" class="form">
+        <textarea id="jm-dream" class="textarea-in" maxlength="1000"
+          placeholder="例如：梦见自己在很高的地方往下看，脚下是一片大水，心里又怕又想跳……（越具体，解得越准）" required></textarea>
+        <div class="char-count"><span id="jm-len">0</span>/1000</div>
+        <button type="submit" id="jm-btn">请师父解梦</button>
+      </form>
+      <div id="jm-result" class="reading-box hidden">
+        <h2 class="section-title"><span id="jm-master">师父</span>解梦</h2>
+        <div id="jm-reading" class="reading"></div>
+      </div>
+    </section>
+
+    <!-- ===== 六爻占卜 ===== -->
+    <section id="page-liuyao" class="page">
+      <div class="page-head"><h1>六爻占卜</h1><p class="sub">三铜起卦 · 观爻象以定趋避</p></div>
+      <h2 class="section-title">请选择为你解卦的师父</h2>
+      <div id="masters-ly" class="masters"></div>
+      <form id="ly-form" class="form">
+        <label class="field-label">所占何事
+          <input type="text" id="ly-question" maxlength="200" class="text-in" placeholder="例如：近期能否谈成这单生意 / 失物可否寻回" required />
+        </label>
+        <div class="ly-coins" id="ly-coins"><span>🪙</span><span>🪙</span><span>🪙</span></div>
+        <button type="submit" id="ly-btn">摇卦问卜</button>
+      </form>
+      <div id="ly-result" class="ly-result hidden">
+        <div id="ly-gua" class="ly-gua"></div>
+        <div class="reading-box"><h2 class="section-title"><span id="ly-master">师父</span>解卦</h2><div id="ly-reading" class="reading"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== 宝宝起名 ===== -->
+    <section id="page-qiming" class="page">
+      <div class="page-head"><h1>宝宝起名</h1><p class="sub">结合八字 · 参音韵笔画，引典故取嘉名</p></div>
+      <h2 class="section-title">请选择为宝宝起名的师父</h2>
+      <div id="masters-qm" class="masters"></div>
+      <form id="qm-form" class="form">
+        <div class="row">
+          <label>姓氏<input type="text" id="qm-surname" maxlength="4" class="text-in" placeholder="如 李" required></label>
+          <label>性别<select id="qm-gender"><option value="男">男孩</option><option value="女">女孩</option></select></label>
+          <label>字数<select id="qm-len"><option value="2">两字名</option><option value="3" selected>三字名</option></select></label>
+        </div>
+        <div class="row">
+          <label>出生年<select id="qm-year"></select></label>
+          <label>月<select id="qm-month"></select></label>
+          <label>日<select id="qm-day"></select></label>
+          <label>时辰<select id="qm-hour"></select></label>
+        </div>
+        <label class="field-label">期望寓意（可留空）
+          <input type="text" id="qm-wish" maxlength="60" class="text-in" placeholder="如 平安顺遂、聪慧有担当、品性温良" />
+        </label>
+        <button type="submit" id="qm-btn">请师父赐名</button>
+      </form>
+      <div id="qm-result" class="reading-box hidden">
+        <h2 class="section-title"><span id="qm-master">师父</span>赐名</h2>
+        <div id="qm-reading" class="reading"></div>
+      </div>
+    </section>
+
+    <!-- ===== 静心禅坐 ===== -->
+    <section id="page-chanzuo" class="page">
+      <div class="page-head"><h1>静心禅坐</h1><p class="sub">钟磬一声 · 调息归心，日日一坐</p></div>
+      <div class="cz-stage">
+        <div class="cz-ring" id="cz-ring">
+          <div class="cz-breath" id="cz-breath">准备</div>
+          <div class="cz-timer" id="cz-timer">05:00</div>
+        </div>
+      </div>
+      <div class="cz-durations" id="cz-durations">
+        <button data-min="5" class="cz-dur selected">5 分钟</button>
+        <button data-min="10" class="cz-dur">10 分钟</button>
+        <button data-min="15" class="cz-dur">15 分钟</button>
+      </div>
+      <div class="cz-actions">
+        <button id="cz-bell" class="cz-bell">🔔 敲钟磬</button>
+        <button id="cz-toggle" class="cz-toggle">开始静坐</button>
+      </div>
+      <div class="zen-quote small">「 心若止水，万象自明 」</div>
+    </section>
+
+    <!-- ===== 祈福 ===== -->
+    <section id="page-qifu" class="page">
+      <div class="page-head"><h1>为家人祈福</h1><p class="sub">点一盏灯，挂家人之名，愿心愿成就，福寿安康</p></div>
+
+      <!-- 统计条 -->
+      <div class="qf-statbar">
+        <div class="qf-stat-item"><span class="qf-stat-n" id="qf-count">0</span><span class="qf-stat-l">已点亮</span></div>
+        <div class="qf-stat-item"><span class="qf-stat-n" id="qf-today">0</span><span class="qf-stat-l">今日新增</span></div>
+      </div>
+
+      <!-- 走马灯 -->
+      <div class="qf-marquee" id="qf-marquee"></div>
+
+      <!-- 表单 -->
+      <form id="qf-form" class="form qf-form">
+        <!-- 为谁祈福 -->
+        <div class="qf-section-label">为谁祈福</div>
+        <div class="qf-relations" id="qf-relations"></div>
+
+        <!-- 选一盏灯 -->
+        <div class="qf-section-label">选一盏灯</div>
+        <div class="qf-lamps" id="qf-lamps"></div>
+
+        <!-- 供奉时长 -->
+        <div class="qf-section-label">供奉时长</div>
+        <div class="qf-tiers" id="qf-tiers"></div>
+
+        <!-- 署名 + 心愿 -->
+        <div class="row">
+          <label>署名（可留空）<input type="text" id="qf-name" maxlength="20" class="text-in" placeholder="善信" /></label>
+        </div>
+        <label class="field-label">心愿（可选，最多 80 字）
+          <input type="text" id="qf-wish" maxlength="80" class="text-in" placeholder="愿家人平安顺遂、心想事成" />
+        </label>
+
+        <button type="submit" id="qf-btn">需供奉 ¥3.9</button>
+      </form>
+
+      <!-- 功德灯墙 -->
+      <h2 class="section-title">功德灯墙</h2>
+      <div class="qf-wall-note">姓名已脱敏处理 · 心诚则灵</div>
+      <div id="qf-wall" class="qf-wall"></div>
+    </section>
+
+    <!-- ===== 看手相 ===== -->
+    <section id="page-shouxiang" class="page">
+      <div class="page-head"><h1>看手相</h1><p class="sub">摊开掌心 · 依纹路逐线开示</p></div>
+      <h2 class="section-title">请选择为你看相的师父</h2>
+      <div id="masters-sx" class="masters"></div>
+      <form id="sx-form" class="form">
+        <label class="sx-upload" id="sx-upload">
+          <input type="file" id="sx-file" accept="image/*" hidden />
+          <div id="sx-placeholder" class="sx-placeholder">
+            <div class="sx-ic">🤚</div>
+            <div>点此拍摄 / 上传手掌照片</div>
+            <div class="sx-hint">摊平手掌、光线充足、掌纹清晰为佳</div>
+          </div>
+          <img id="sx-preview" class="sx-preview hidden" alt="掌照预览" />
+        </label>
+        <label class="field-label">想着重了解（可留空）
+          <input type="text" id="sx-note" maxlength="100" class="text-in" placeholder="例如：事业财运 / 感情婚姻 / 健康" />
+        </label>
+        <button type="submit" id="sx-btn">请师父看相</button>
+      </form>
+      <div id="sx-result" class="reading-box hidden">
+        <h2 class="section-title"><span id="sx-master">师父</span>开示</h2>
+        <div id="sx-reading" class="reading"></div>
+      </div>
+    </section>
+
+    <!-- ===== 我的 ===== -->
+    <section id="page-wode" class="page">
+      <div class="page-head"><h1>我的</h1><p class="sub">找回你在天衍斋的因缘记录</p></div>
+      <div class="wode-stat" id="wode-stat"></div>
+      <div class="wode-account" id="wode-account"></div>
+      <h2 class="section-title">订单号找回</h2>
+      <div class="recover-box">
+        <p class="recover-tip">换了设备或清了缓存？输入点灯 / 解锁时获得的订单号（PY 开头），即可找回记录。</p>
+        <form id="recover-form" class="recover-form">
+          <input id="recover-input" type="text" placeholder="例如 PY202606130000000001" autocomplete="off" />
+          <button type="submit" class="btn-vermillion" id="recover-btn">查询</button>
+        </form>
+        <div id="recover-result" class="recover-result"></div>
+      </div>
+      <h2 class="section-title">历史记录</h2>
+      <div id="wode-list" class="wode-list"></div>
+    </section>
+  </main>
+
+  <!-- 浮动分享按钮 -->
+  <button class="share-fab" id="share-fab" title="分享传播 · 功德倍增" aria-label="分享天衍斋">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+      <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+    </svg>
+  </button>
+
+  <!-- 底部导航 -->
+  <nav class="bottomnav">
+    <a class="active" data-page="home"><span class="bn-ic" data-ic="home"></span><span>首页</span></a>
+    <a data-page="bazi"><span class="bn-ic" data-ic="taiji"></span><span>八字</span></a>
+    <a data-page="huangli"><span class="bn-ic" data-ic="calendar"></span><span>黄历</span></a>
+    <a data-page="lingqian"><span class="bn-ic" data-ic="lots"></span><span>灵签</span></a>
+    <a data-page="wode"><span class="bn-ic" data-ic="lotus"></span><span>我的</span></a>
+  </nav>
+
+  <!-- 支付弹窗（扫码 + 轮询） -->
+  <div class="pay-mask" id="pay-mask">
+    <div class="pay-card">
+      <div class="pay-title" id="pay-title">确认支付</div>
+      <div class="pay-desc" id="pay-desc"></div>
+      <div class="pay-amount" id="pay-amount">¥0</div>
+      <div class="pay-qr" id="pay-qr"><span>扫码支付</span></div>
+      <div class="pay-status" id="pay-status">请使用微信 / 支付宝扫码支付</div>
+      <div class="pay-mock" id="pay-mock">演示环境 · 模拟支付，不会真实扣款</div>
+      <button class="pay-go" id="pay-go">我已支付</button>
+      <button class="pay-cancel" id="pay-cancel">暂不需要</button>
+    </div>
+  </div>
+  <canvas id="qr-canvas" style="display:none"></canvas>
+
+  <!-- 分享弹窗 -->
+  <div class="pay-mask" id="share-mask">
+    <div class="pay-card share-card">
+      <div class="share-cover">
+        <div class="sc-lotus">🪷</div>
+        <div class="sc-title" id="share-title">天衍斋</div>
+        <div class="sc-line">心诚则灵 · 一念慈悲，福报自来</div>
+      </div>
+      <div class="pay-desc" id="share-sub">把这份心安，传给你挂念的人</div>
+      <div class="share-link" id="share-link"></div>
+      <div class="share-channels">
+        <button class="share-ch" data-ch="wx"><span>💬</span>微信</button>
+        <button class="share-ch" data-ch="pyq"><span>🌐</span>朋友圈</button>
+        <button class="share-ch" data-ch="dy"><span>🎵</span>抖音</button>
+        <button class="share-ch" data-ch="copy"><span>🔗</span>复制链接</button>
+      </div>
+      <button class="pay-cancel" id="share-close">关闭</button>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast"></div>
+
+  <!-- 祈福卡 -->
+  <div class="card-mask" id="card-mask">
+    <div class="card-box">
+      <canvas id="blessing-canvas" width="720" height="1080"></canvas>
+      <div class="card-actions">
+        <button class="card-save" id="card-save">保存图片</button>
+        <button class="card-share" id="card-share">分享祝福</button>
+      </div>
+      <button class="card-close" id="card-close">关闭</button>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    天衍斋所有解读由命理推演生成，仅供文化娱乐与自我观照参考，<br>
+    不构成医疗、法律、投资等专业建议，请理性看待、独立决策。<br>
+    一念慈悲，一灯长明。
+  </div>
+
+  <!-- 管理后台入口（开发调试用，生产环境请关闭） -->
+  <a href="/admin.html" style="display:block;text-align:center;color:var(--ink-light);font-size:11px;padding:8px;text-decoration:none;opacity:0.4" title="管理后台">⚙</a>
+
+  <script src="/svg.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

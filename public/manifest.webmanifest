@@ -1,0 +1,20 @@
+{
+  "name": "天衍斋 · 在线祈福命理",
+  "short_name": "天衍斋",
+  "description": "为家人祈福、今日黄历、关帝灵签、八字精批、周公解梦、宝宝起名与静心禅坐。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1a1410",
+  "theme_color": "#1a1410",
+  "categories": ["lifestyle", "health"],
+  "icons": [
+    {
+      "src": "/share-cover.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

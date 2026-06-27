@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>管理后台 · 天衍斋</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+:root {
+  --xuan: #1a1410;
+  --xuan-card: #2c2418;
+  --xuan-surface: #3d3428;
+  --gold: #c9a96e;
+  --gold-soft: rgba(201,169,110,.5);
+  --gold-dark: #a8894e;
+  --vermillion: #c43d3d;
+  --vermillion-d: #a83232;
+  --paper-dark: #d4c5a9;
+  --paper: #f5f0e8;
+  --ink-muted: #b0a898;
+  --line: rgba(201,169,110,.20);
+  --line-2: rgba(201,169,110,.30);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background: var(--xuan); color: var(--paper-dark);
+  line-height: 1.7; min-height: 100vh;
+}
+.bg-grad { position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, var(--xuan), var(--xuan-card) 55%, var(--xuan)); }
+
+.login-wrap {
+  max-width: 380px; margin: 120px auto 0; padding: 32px 28px;
+  background: var(--xuan-card); border: 1px solid var(--line);
+  border-radius: 12px; text-align: center;
+}
+.login-wrap h1 { font-size: 28px; color: var(--gold); letter-spacing: 4px; margin-bottom: 6px; }
+.login-wrap .sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 24px; }
+.login-wrap input {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--line-2);
+  border-radius: 8px; background: var(--xuan); color: var(--paper-dark);
+  font-size: 15px; outline: none; margin-bottom: 14px;
+}
+.login-wrap input:focus { border-color: var(--gold-soft); }
+.login-wrap button {
+  width: 100%; padding: 10px; border: none; border-radius: 8px;
+  background: var(--vermillion); color: #fff; font-size: 15px; cursor: pointer;
+  font-family: inherit;
+}
+.login-wrap button:hover { background: var(--vermillion-d); }
+.login-wrap .err { color: var(--vermillion); font-size: 13px; margin-top: 8px; }
+
+#panel { display: none; max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+  flex-wrap: wrap; gap: 8px;
+}
+.topbar h2 { font-size: 22px; color: var(--gold); letter-spacing: 2px; }
+.topbar .actions { display: flex; gap: 10px; align-items: center; }
+.topbar .greet { font-size: 13px; color: var(--ink-muted); }
+.btn {
+  padding: 6px 16px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  border: 1px solid var(--line-2); background: transparent; color: var(--paper-dark);
+  font-family: inherit;
+}
+.btn:hover { border-color: var(--gold-soft); color: var(--gold); }
+.btn-danger { border-color: var(--vermillion); color: var(--vermillion); }
+.btn-danger:hover { background: rgba(196,61,61,.15); }
+
+.tabs { display: flex; gap: 0; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.tab {
+  padding: 8px 24px; font-size: 14px; cursor: pointer; color: var(--ink-muted);
+  border: none; background: none; font-family: inherit;
+  border-bottom: 2px solid transparent; transition: .15s;
+}
+.tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.filter-bar { display: flex; gap: 10px; margin-bottom: 16px; align-items: center; flex-wrap: wrap; }
+.filter-bar select {
+  padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 6px;
+  background: var(--xuan-card); color: var(--paper-dark); font-size: 13px; outline: none;
+  font-family: inherit;
+}
+
+.stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.stat-card {
+  flex: 1; min-width: 120px; padding: 14px 18px;
+  background: var(--xuan-card); border: 1px solid var(--line);
+  border-radius: 10px; text-align: center;
+}
+.stat-card .num { font-size: 28px; color: var(--gold); font-weight: 600; }
+.stat-card .label { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  text-align: left; padding: 10px 12px; color: var(--ink-muted);
+  font-weight: 500; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+tbody td {
+  padding: 10px 12px; border-bottom: 1px solid rgba(201,169,110,.08);
+  vertical-align: top;
+}
+tbody tr:hover { background: rgba(201,169,110,.04); }
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 10px;
+  font-size: 11px; font-weight: 500;
+}
+.badge-paid { background: rgba(201,169,110,.2); color: var(--gold); }
+.badge-pending { background: rgba(201,169,110,.08); color: var(--ink-muted); }
+.badge-active { background: rgba(201,169,110,.2); color: var(--gold); }
+.badge-expired { background: rgba(196,61,61,.12); color: #d65d5d; }
+.empty { text-align: center; padding: 40px; color: var(--ink-muted); font-size: 14px; }
+.del-btn {
+  padding: 2px 10px; border-radius: 4px; font-size: 11px; cursor: pointer;
+  border: 1px solid var(--vermillion); color: var(--vermillion); background: transparent;
+  font-family: inherit;
+}
+.del-btn:hover { background: rgba(196,61,61,.15); }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  padding: 10px 24px; border-radius: 20px; font-size: 14px; z-index: 99;
+  animation: toastIn .3s ease;
+}
+.toast-ok { background: rgba(201,169,110,.85); color: #1a1410; }
+.toast-err { background: rgba(196,61,61,.9); color: #fff; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(10px); } }
+
+@media (max-width: 640px) {
+  .stats { flex-direction: column; gap: 8px; }
+  .stat-card { text-align: left; display: flex; justify-content: space-between; align-items: center; }
+  .stat-card .num { font-size: 22px; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="bg-grad"></div>
+
+<div id="loginWrap" class="login-wrap">
+  <h1>天衍斋</h1>
+  <div class="sub">管理后台</div>
+  <input type="password" id="keyInput" placeholder="管理密钥" autofocus>
+  <button id="loginBtn">进入后台</button>
+  <div id="loginErr" class="err"></div>
+</div>
+
+<div id="panel">
+  <div class="topbar">
+    <h2>天衍斋 · 管理后台</h2>
+    <div class="actions">
+      <span class="greet" id="greet"></span>
+      <button class="btn" id="refreshBtn">刷新数据</button>
+      <button class="btn btn-danger" id="logoutBtn">退出</button>
+    </div>
+  </div>
+
+  <div class="stats" id="statsRow"></div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="orders">订单管理</button>
+    <button class="tab" data-tab="blessings">祈福记录</button>
+  </div>
+
+  <div id="tab-orders">
+    <div class="filter-bar">
+      <select id="orderStatusFilter">
+        <option value="">全部状态</option>
+        <option value="paid">已支付</option>
+        <option value="pending">待支付</option>
+      </select>
+      <button class="btn" id="filterApplyBtn">筛选</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>订单号</th><th>产品</th><th>金额</th><th>状态</th><th>祈福人</th>
+            <th>心愿</th><th>灯型</th><th>创建时间</th><th>支付时间</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tab-blessings" style="display:none">
+    <div class="filter-bar">
+      <span style="font-size:13px; color:var(--ink-muted)">共 <strong id="blessingCount">0</strong> 条祈福记录</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>祈福ID</th><th>订单号</th><th>灯型</th><th>祈福人</th><th>心愿</th>
+            <th>档位</th><th>金额</th><th>状态</th><th>创建时间</th><th>过期时间</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="blessingsTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var ADMIN_KEY_KEY = 'tianyanzai_admin_key';
+
+  function getKey() {
+    return sessionStorage.getItem(ADMIN_KEY_KEY) || localStorage.getItem(ADMIN_KEY_KEY) || '';
+  }
+  function setKey(k, persist) {
+    sessionStorage.setItem(ADMIN_KEY_KEY, k);
+    if (persist) localStorage.setItem(ADMIN_KEY_KEY, k);
+  }
+
+  async function api(method, path) {
+    var key = getKey();
+    if (!key) throw new Error('未登录');
+    var sep = path.indexOf('?') >= 0 ? '&' : '?';
+    var url = path + sep + 'key=' + encodeURIComponent(key);
+    var res = await fetch(url, { method: method, headers: { 'x-admin-key': key } });
+    var json = await res.json();
+    if (!json.success) throw new Error((json.error || {}).message || '请求失败');
+    return json.data;
+  }
+
+  function toast(msg, ok) {
+    var el = document.createElement('div');
+    el.className = 'toast ' + (ok ? 'toast-ok' : 'toast-err');
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function() { el.remove(); }, 2500);
+  }
+
+  function centsToYuan(c) { return (c / 100).toFixed(2); }
+  function shortTime(s) { if (!s) return '-'; return s.slice(0, 16).replace('T', ' '); }
+
+  // Login
+  document.getElementById('loginBtn').addEventListener('click', async function() {
+    var key = document.getElementById('keyInput').value.trim();
+    var errEl = document.getElementById('loginErr');
+    if (!key) { errEl.textContent = '请输入管理密钥'; return; }
+    errEl.textContent = '';
+    var oldKey = getKey();
+    setKey(key, false);
+    try {
+      await api('GET', '/api/admin/orders');
+      setKey(key, true);
+      document.getElementById('loginWrap').style.display = 'none';
+      document.getElementById('panel').style.display = 'block';
+      document.getElementById('greet').textContent = '已连接';
+      await loadAll();
+    } catch (e) {
+      setKey(oldKey, false);
+      errEl.textContent = '密钥错误或网络不通: ' + e.message;
+    }
+  });
+
+  document.getElementById('keyInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') document.getElementById('loginBtn').click();
+  });
+
+  // Auto-login
+  var savedKey = localStorage.getItem(ADMIN_KEY_KEY);
+  if (savedKey) {
+    setKey(savedKey, true);
+    api('GET', '/api/admin/orders').then(function() {
+      document.getElementById('loginWrap').style.display = 'none';
+      document.getElementById('panel').style.display = 'block';
+      document.getElementById('greet').textContent = '已连接';
+      return loadAll();
+    }).catch(function() { setKey('', false); });
+  }
+
+  // Logout
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    sessionStorage.removeItem(ADMIN_KEY_KEY);
+    localStorage.removeItem(ADMIN_KEY_KEY);
+    document.getElementById('panel').style.display = 'none';
+    document.getElementById('loginWrap').style.display = '';
+    document.getElementById('keyInput').value = '';
+    document.getElementById('loginErr').textContent = '';
+  });
+
+  // Refresh
+  document.getElementById('refreshBtn').addEventListener('click', loadAll);
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(function(t) {
+    t.addEventListener('click', function() {
+      document.querySelectorAll('.tab').forEach(function(x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      var tab = t.dataset.tab;
+      document.getElementById('tab-orders').style.display = tab === 'orders' ? '' : 'none';
+      document.getElementById('tab-blessings').style.display = tab === 'blessings' ? '' : 'none';
+    });
+  });
+
+  // Filter
+  document.getElementById('filterApplyBtn').addEventListener('click', function() { loadOrders(); });
+
+  // Data loading
+  async function loadAll() {
+    await Promise.all([loadStats(), loadOrders(), loadBlessings()]);
+  }
+
+  async function loadStats() {
+    try {
+      var stats = await api('GET', '/api/stats');
+      document.getElementById('statsRow').innerHTML =
+        '<div class="stat-card"><div class="num">' + stats.orders.total + '</div><div class="label">总订单</div></div>' +
+        '<div class="stat-card"><div class="num">' + stats.orders.paid + '</div><div class="label">已支付订单</div></div>' +
+        '<div class="stat-card"><div class="num">' + stats.blessings + '</div><div class="label">祈福记录</div></div>' +
+        '<div class="stat-card"><div class="num">' + stats.events + '</div><div class="label">埋点事件</div></div>';
+    } catch (e) {
+      document.getElementById('statsRow').innerHTML = '<div class="empty">加载统计失败: ' + e.message + '</div>';
+    }
+  }
+
+  async function loadOrders() {
+    var status = document.getElementById('orderStatusFilter').value;
+    var tbody = document.getElementById('ordersTbody');
+    try {
+      var qs = status ? '?status=' + status : '';
+      var list = await api('GET', '/api/admin/orders' + qs);
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="10" class="empty">暂无订单</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(function(o) {
+        var sc = o.paymentStatus === 'paid' ? 'badge-paid' : 'badge-pending';
+        var sl = o.paymentStatus === 'paid' ? '已支付' : '待支付';
+        return '<tr>' +
+          '<td><code style="font-size:12px">' + o.orderNo + '</code></td>' +
+          '<td>' + o.title + '</td>' +
+          '<td>' + centsToYuan(o.amountCents) + '</td>' +
+          '<td><span class="badge ' + sc + '">' + sl + '</span></td>' +
+          '<td>' + ((o.payload || {}).name || '-') + '</td>' +
+          '<td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + ((o.payload || {}).wish || '-') + '</td>' +
+          '<td>' + ((o.payload || {}).lampType || '-') + '</td>' +
+          '<td>' + shortTime(o.createdAt) + '</td>' +
+          '<td>' + shortTime(o.paidAt) + '</td>' +
+          '<td><button class="del-btn" data-id="' + o.id + '" data-type="order">删除</button></td>' +
+          '</tr>';
+      }).join('');
+      bindDeleteBtns(tbody);
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="10" class="empty">加载失败: ' + e.message + '</td></tr>';
+    }
+  }
+
+  async function loadBlessings() {
+    var tbody = document.getElementById('blessingsTbody');
+    try {
+      var list = await api('GET', '/api/admin/blessings');
+      document.getElementById('blessingCount').textContent = list.length;
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="11" class="empty">暂无祈福记录</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(function(b) {
+        var sc = b.status === 'active' ? 'badge-active' : 'badge-expired';
+        var sl = b.status === 'active' ? '进行中' : '已过期';
+        return '<tr>' +
+          '<td><code style="font-size:11px">' + b.id.slice(0, 8) + '...</code></td>' +
+          '<td><code style="font-size:12px">' + b.orderNo + '</code></td>' +
+          '<td>' + b.lampType + '</td>' +
+          '<td>' + b.displayName + '</td>' +
+          '<td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + b.wish + '</td>' +
+          '<td>' + b.tierTitle + '</td>' +
+          '<td>' + centsToYuan(b.amountCents) + '</td>' +
+          '<td><span class="badge ' + sc + '">' + sl + '</span></td>' +
+          '<td>' + shortTime(b.createdAt) + '</td>' +
+          '<td>' + shortTime(b.expiresAt) + '</td>' +
+          '<td><button class="del-btn" data-id="' + b.id + '" data-type="blessing">删除</button></td>' +
+          '</tr>';
+      }).join('');
+      bindDeleteBtns(tbody);
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="11" class="empty">加载失败: ' + e.message + '</td></tr>';
+    }
+  }
+
+  function bindDeleteBtns(container) {
+    container.querySelectorAll('.del-btn').forEach(function(btn) {
+      btn.addEventListener('click', async function() {
+        var id = btn.dataset.id;
+        var type = btn.dataset.type;
+        var msg = type === 'order'
+          ? '确认删除此订单？关联的祈福记录也将一并删除。'
+          : '确认删除此祈福记录？';
+        if (!confirm(msg)) return;
+
+        var endpoint = type === 'order'
+          ? '/api/admin/orders/' + encodeURIComponent(id)
+          : '/api/admin/blessings/' + encodeURIComponent(id);
+
+        try {
+          await api('DELETE', endpoint);
+          toast('删除成功', true);
+          await loadAll();
+        } catch (e) {
+          toast('删除失败: ' + e.message, false);
+        }
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
